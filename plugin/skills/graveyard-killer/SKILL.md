@@ -1,6 +1,6 @@
 ---
 name: graveyard-killer
-description: Capture a shared post into the user's Graveyard Killer Library, and recall what the user saved there. Use whenever a message is a link (Instagram, TikTok, YouTube or any web page) with no request, such as a bare link, a link inside an app's share text, or a link with a short "save this"; whenever the user asks about a post they saved; and whenever the user names Graveyard Killer or answers one of its messages, for example to set it up, import old saves, get its Digest or reply to its offers.
+description: Capture a shared post into the user's Graveyard Killer Library, and recall what the user saved there. Use whenever a message is a link (Instagram, TikTok, YouTube or any web page) with no request, such as a bare link, a link inside an app's share text, or a link with a short "save this"; whenever the user asks about a post they saved; and whenever the user names Graveyard Killer or answers one of its messages, for example to set it up, get its Digest or reply to its offers.
 ---
 
 # Graveyard Killer
@@ -21,9 +21,6 @@ With the user, use plain words in their language instead of this skill's terms, 
 | Worker run | the tidy-up | il riordino |
 | Digest | the recap | il riepilogo |
 | Proposal | an offer | una proposta |
-| Graveyard | old saves | vecchi salvataggi |
-| dig up | bring back | ripescare |
-| Amnesty | set aside old saves | scartare i vecchi salvataggi |
 
 ## 1. Choose the job
 
@@ -35,22 +32,20 @@ Done when you know the job:
 
 - **Capture**: follow the steps below, then [references/capture.md](references/capture.md).
 - **Recall**: the user asks about something they saved ("that carbonara recipe I saved?", "what did I save this week?"). Follow the steps below, then [references/recall.md](references/recall.md).
-- **Worker run**: the user asks to run the Graveyard Killer worker or its tidy-up, by name. A request that does not name either, such as "process my inbox", is not a Worker run: answer it without this skill. Use the `graveyard-killer-worker` skill and pass it the user's whole message: it runs on its own, on the model it needs. When it returns, give its final message to the user as it is. If you have no shell, as in a phone app, tell the user the Worker runs on their computer, in the Claude Desktop Code tab, in Codex or in OpenCode, and stop.
+- **Worker run**: the user asks to run the Graveyard Killer worker or its tidy-up, by name. A request that does not name either, such as "process my inbox", is not a Worker run: answer it without this skill. Use the `graveyard-killer-worker` skill and pass it the user's whole message: it runs on its own, on the model it needs. When it returns, give its final message to the user as it is. If you have no shell, as in a phone app, tell the user the Worker runs on their computer, in the Claude Desktop Code tab, and stop.
 - **Ping answer**: the user answers a Graveyard Killer Ping, in the chat where it arrived or in any other chat by naming Graveyard Killer, such as "yes to 1", "Graveyard Killer, yes to 4", "always for recipes" or "remove the duplicate", or asks what Graveyard Killer offered. Follow the steps below, then [references/ping.md](references/ping.md#when-the-user-answers).
 - **Schedule the Worker**: the user asks Graveyard Killer to run its Worker on a schedule, or to change its time, for example "schedule the Graveyard Killer worker". Follow the steps below, then [references/schedule.md](references/schedule.md).
-- **Setup**: the user asks to set up Graveyard Killer, or has no Library yet. On a phone, tell them Setup runs on their computer, in the Claude Desktop Code tab, in Codex in the ChatGPT desktop app, or in OpenCode with no paid plan, and stop. Otherwise go straight to [references/setup.md](references/setup.md), which creates the Library.
-- **Graveyard**: the user asks Graveyard Killer to import their old saves, to dig up a Category next, or for an Amnesty. Follow the steps below, then [references/graveyard.md](references/graveyard.md).
+- **Setup**: the user asks to set up Graveyard Killer, or has no Library yet. On a phone, tell them Setup runs on their computer, in the Claude Desktop Code tab, and stop. Otherwise go straight to [references/setup.md](references/setup.md), which creates the Library.
 - **Digest**: the user asks for their Graveyard Killer Digest, or what is new in their Library. Follow the steps below, then [references/digest.md](references/digest.md).
-- **Update**: the user asks to update Graveyard Killer. In OpenCode, follow [references/opencode.md](references/opencode.md#update); in Codex, [references/codex.md](references/codex.md#update). Elsewhere, tell them to open *Customize → Plugins* in the Claude app and choose *Check for updates* on the Graveyard Killer marketplace.
+- **Update**: the user asks to update Graveyard Killer. Tell them to open *Customize → Plugins* in the Claude app and choose *Check for updates* on the Graveyard Killer marketplace.
 - **Views**: the user asks Graveyard Killer for the gallery or the other views of their Library, or to add them again. Follow the steps below, then [add the views](references/library.md#add-the-views), and say in one line where to find them.
 - **Preference**: the user tells Graveyard Killer to always, never, or ask before making a kind of offer, such as "stop offering grocery lists". Follow the steps below, then [references/ping.md](references/ping.md#when-the-user-answers).
-- **Instagram login**: the user asks to turn Graveyard Killer's Instagram login on or off, or says yes to a Ping's offer to read gated posts with it. Follow the steps below, then [references/login.md](references/login.md).
 
 ## 2. Find the Library
 
 Look in your instructions and memory for the Library's location, one line: `Graveyard Killer Library: <link>`. Done when you hold the Library link.
 
-- If the line is missing, ask the user once for the link to their Graveyard Killer Library, such as its Notion page's or Google Sheet's link, or its Obsidian folder's path. If they have no Library yet: on a computer, offer Setup ([references/setup.md](references/setup.md)); on a phone, tell them Setup runs on their computer, in the Claude Desktop Code tab, in Codex or in OpenCode, and stop.
+- If the line is missing, ask the user once for the link to their Graveyard Killer Library, such as its Notion page's or Google Sheet's link, or its Obsidian folder's path. If they have no Library yet: on a computer, offer Setup ([references/setup.md](references/setup.md)); on a phone, tell them Setup runs on their computer, in the Claude Desktop Code tab, and stop.
 - When you had to ask for the link, give the user the pointer text from [setup.md](references/setup.md#the-pointer) once, ready to paste into the Instructions in their Claude settings, so that you need not ask again.
 
 ## 3. Read the Settings

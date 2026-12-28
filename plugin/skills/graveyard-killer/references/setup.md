@@ -1,6 +1,6 @@
 # Setup
 
-Setup is a conversation on the user's computer, in the Claude Desktop Code tab after the plugin is added, in Codex in the ChatGPT desktop app after its [Install](codex.md#install), or in OpenCode, on a free model, after its [Install](opencode.md#install). In Codex, read [codex.md](codex.md) first: its [Setup in Codex](codex.md#setup-in-codex) replaces the steps below that name Claude Desktop. In OpenCode, read [opencode.md](opencode.md) first, for the same reason: [Setup in OpenCode](opencode.md#setup-in-opencode). At the end the user has their own Library, the tools, the scheduled Worker, saving from the phone and a way to get Pings. The user is probably not technical, so do the work yourself. Explain each step in a line, and ask one thing at a time. Setup runs once, on whatever model the user picked; only the Worker is pinned to Sonnet.
+Setup is a conversation on the user's computer, in the Claude Desktop Code tab after the plugin is added. At the end the user has their own Library, the tools, the scheduled Worker, saving from the phone and a way to get Pings. The user is probably not technical, so do the work yourself. Explain each step in a line, and ask one thing at a time. Setup runs once, on whatever model the user picked; only the Worker is pinned to Sonnet.
 
 Setup starts when the user asks to set up Graveyard Killer, or when a Graveyard Killer job finds no Library. It does not need an existing Library, so skip SKILL.md's steps 2 and 3. Talk in the language the user writes in. It becomes the Settings language: say so in your first question, so the user can pick another.
 
@@ -8,7 +8,18 @@ Setup starts when the user asks to set up Graveyard Killer, or when a Graveyard 
 
 ## Steps
 
-1. **What do they save?** Ask what kinds of posts the user saves, such as recipes, places, workouts or AI prompts. If the user mentions an Instagram export already on the computer, run `python3 scripts/graveyard.py "<path>"` and offer its `collections` as Categories. Add one fallback Category for everything else, and confirm the list with the user in one question. Done when you have 2 to 8 Categories, each with a line on what goes in it, and maybe its own fields (a recipe's ingredients, a place's location).
+1. **Confirm the Categories.** This version comes with a set of its own. Show it in the Settings language and ask in one question whether to change anything. Done when the user confirms.
+
+   | Category | What goes in it | Its own field |
+   | --- | --- | --- |
+   | Ricette | Recipes and cooking | Ingredienti |
+   | Libri | Books to read, authors, publishers | Scrittore |
+   | Film | Films and series to watch | Regista |
+   | Dischi | Records, artists and music to hear | Artista |
+   | Grafica | Graphic design, type, branding, posters, tools | Progettista |
+   | Altro | Everything else (the fallback) | |
+
+   A post about a book's cover or a record's sleeve as design goes in Grafica; one that recommends the book or the record goes in Libri or Dischi.
 
 2. **Create the Library.** Ask in one question which Library app the Library should live in: Notion, Google Drive or Obsidian. Most users are not technical, so lead with the easiest and safest choice: recommend Notion, the app Graveyard Killer was built on and the most tested, where the phone saves through Notion's share menu and each post shows its image, and say that it is the one to pick when they are not sure. Then give each other app one plain line on whom it suits and what it costs them, as an alternative: Google Drive suits a user whose files live in Google and who has no Notion account, and its Library is a Google Sheet, a table with no images; Obsidian suits a user who already keeps their notes in an Obsidian vault that syncs with their phone, and its Library stays on this computer, so the sync is theirs to set up, the phone saves by sharing to Obsidian, and asking Claude about their saves and answering a Ping work only here, in the Code tab. Read [library.md](library.md) and the chosen app's file, then follow its setup file: [setup-notion.md](setup-notion.md#create-the-library), [setup-google-drive.md](setup-google-drive.md#create-the-library) or [setup-obsidian.md](setup-obsidian.md#create-the-library). Done when you can read the Settings back.
 
@@ -16,7 +27,7 @@ Setup starts when the user asks to set up Graveyard Killer, or when a Graveyard 
 
 4. **Install the tools.** Follow step 1 of [worker.md](worker.md#steps). Done when `check` prints `"ok": true`.
 
-5. **Test one link end to end.** Ask the user for the link of a public post they saved. Capture it as [capture.md](capture.md) says. Then finish only that Entry, as worker.md's [Each Entry](worker.md#each-entry) says, with no dig-up and no Ping. Show them the finished Entry. Done when it is Processed.
+5. **Test one link end to end.** Ask the user for the link of a public post they saved. Capture it as [capture.md](capture.md) says. Then finish only that Entry, as worker.md's [Each Entry](worker.md#each-entry) says, with no Ping. Show them the finished Entry. Done when it is Processed.
 
 6. **Point this computer to the Library.** In the Code tab, the pointer goes in the user's Claude Code memory file, `~/.claude/CLAUDE.md`. Show the user [the pointer](#the-pointer). With their OK, add it at the end of that file. Done when it is saved, or the user said no.
 
@@ -32,11 +43,9 @@ Setup starts when the user asks to set up Graveyard Killer, or when a Graveyard 
    - `push`: a notification on this computer, from Claude Desktop. It does not reach the phone, since scheduled runs are never connected to Remote Control.
    - `none`: no alert. They open the run's chat in the Claude app when they like, or ask any chat "Graveyard Killer, what did you offer?"
 
-10. **Offer the Graveyard.** Explain that their old saves can come in as Buried Entries, and how to request the exports (see [graveyard.md](graveyard.md#import-the-graveyard)). An export can take up to 30 days on Instagram and a few days on TikTok, and its download link expires after a few days. Once they arrive, the user says "import my Graveyard Killer graveyard". Done when you have told them.
+10. **Say how updates arrive.** To get the newest version, the user opens *Customize → Plugins* in the Claude app and selects *Check for updates* on the Graveyard Killer marketplace. Done when you have told them.
 
-11. **Say how updates arrive.** To get the newest version, the user opens *Customize → Plugins* in the Claude app and selects *Check for updates* on the Graveyard Killer marketplace. Done when you have told them.
-
-12. **Say the Instagram risk once.** Graveyard Killer reads posts without the user's login, so their account is not used. Instagram may still slow down or block reading from their connection if it reads many posts at once, so a run reads at most 20 posts a day and 100 a week, with a pause between Instagram posts, and stops reading Instagram at the first challenge. Done when you have told them.
+11. **Say the Instagram risk once.** Graveyard Killer reads posts without the user's login, so their account is not used. Instagram may still slow down or block reading from their connection if it reads many posts at once, so a run reads at most 20 posts a day and 100 a week, with a pause between Instagram posts, and stops reading Instagram at the first challenge. Done when you have told them.
 
 ## The pointer
 

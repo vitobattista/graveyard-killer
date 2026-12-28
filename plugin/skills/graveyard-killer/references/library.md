@@ -30,7 +30,7 @@ The Library uses the user's own names for fields and Statuses, in their language
 
 | Field | Kind | Holds |
 | --- | --- | --- |
-| Title | text | A short title in the Settings language. It starts with "⏳ " while the Entry waits for the Worker (Inbox or Buried) |
+| Title | text | A short title in the Settings language. It starts with "⏳ " while the Entry waits for the Worker (Inbox) |
 | Link | link | The canonical link, which is also the duplicate key |
 | Platform | one label | `Instagram`, `TikTok`, `YouTube` or `Other`. These labels are fixed. The scripts' lowercase `platform` values map to them |
 | Author | text | The account that posted it |
@@ -40,8 +40,7 @@ The Library uses the user's own names for fields and Statuses, in their language
 | Next action | text | The one thing the user could do with it. When the post gives a date for it (an event, a deadline, an offer that ends), the Next action names that date in full, such as "Book the Roma concert for 14 November 2026", so a Ping or the Digest can bring it up in time |
 | Tags | labels | Free labels in the Settings language, at most 5 per Entry. Reuse an existing Tag wherever one fits, and [add a Tag](#add-a-tag) before using a new one |
 | Status | one label | One Status (see below) |
-| Captured | date | The date of the first Capture. Empty for an Entry imported from the Graveyard |
-| Saved | date | The date the user saved the post on the platform, from the Graveyard import. Empty for a Captured Entry |
+| Captured | date | The date of the first Capture. |
 | Processed | date | The date the Worker finished it, as Processed or Unavailable. The Worker's limits and the Digest use it |
 | Note | text | Something about this Entry that needs attention, in the Settings language. It is empty when nothing does |
 
@@ -71,7 +70,6 @@ These rules hold in every Library app. Your app's file adds its own.
 | Used | The user did its Next action |
 | Dismissed | The user chose not to act on it |
 | Unavailable | The post was deleted or made private before the Worker could download it, or 3 reads failed ([worker.md](worker.md#failed-tries)) |
-| Buried | Imported from the Graveyard, waiting to be dug up |
 
 A shared save counts as Inbox. The Worker adopts it ([worker.md](worker.md#adopt-the-shared-saves)).
 
@@ -101,7 +99,6 @@ Italiano
 | Tags | Tag |
 | Status | Stato |
 | Captured | Catturato il |
-| Saved | Salvato il |
 | Processed | Elaborato il |
 | Note | Nota |
 
@@ -113,13 +110,15 @@ Italiano
 | Used | Usato |
 | Dismissed | Scartato |
 | Unavailable | Non disponibile |
-| Buried | Sepolto |
 
 ## Categories
 | Category | What goes in it | Its own fields | Fallback |
 | --- | --- | --- | --- |
 | Ricette | Recipes and cooking | Ingredienti | |
-| Viaggi | Places to visit | Luogo | |
+| Libri | Books to read, authors, publishers | Scrittore | |
+| Film | Films and series to watch | Regista | |
+| Dischi | Records, artists and music to hear | Artista | |
+| Grafica | Graphic design, type, branding, posters, tools | Progettista | |
 | Altro | Everything else | | yes |
 
 ## Schedule
@@ -130,12 +129,6 @@ Ogni giorno 13:00
 | --- | --- |
 | Downloads per day | 20 |
 | Downloads per week | 100 |
-
-## Instagram login
-| Setting | Value |
-| --- | --- |
-| Browser | |
-| Reads per run | 3 |
 
 ## Pings
 | Setting | Value |
@@ -151,26 +144,18 @@ Ogni giorno 13:00
 | Ricette · lista della spesa | sempre |
 | Eventi · calendario | chiedimi |
 
-## Graveyard
-| Setting | Value |
-| --- | --- |
-| Dig up next | Ricette |
-| Last import | 2026-10-26 |
-
 ## Version
-0.9.0
+0.13.0
 ```
 
 - **Categories.** Exactly one is the fallback. The Category field's choices are the Category names from this table.
 - **Schedule.** When the Worker runs, in local time: every day by default, or the weekdays the user chose.
 - **Limits.** How many posts the Worker may download, counted from the Processed dates ([worker.md](worker.md#steps), step 2).
-- **Instagram login.** "Browser" names the browser on the computer that runs the Worker, and its profile when it has more than one, such as `firefox` or `chrome:Profile 1`, whose Instagram login the Worker may use for [login reads](worker.md#gated-posts). Empty, or a Library without this section, means login reads are off. "Reads per run" is how many login reads one run may make. Only [login.md](login.md) writes "Browser", except that a Worker run empties it at a challenge to the user's account.
 - **Pings.** "Ping by" is how a Ping reaches the user: `push`, `email` or `none` ([ping.md](ping.md#send-it)). "Last Ping" and "Last Digest" are dates, or empty. "Open offers" holds the numbered offers of the last 7 days' Pings that the user has not answered yet, one per line: the number, the Ping's date, the kind, the offer in a few words and the link to its Entry, separated by " · ". It is empty when none is open ([ping.md](ping.md#send-it)).
 - **Preferences.** One row per kind of Proposal: its Category and action, and the user's answer (always, ask me or never, in the Settings language). It starts empty ([ping.md](ping.md)).
-- **Graveyard.** "Dig up next" is a Category the user asked to see first, or empty. "Last import" is the date of the last Graveyard import, or empty.
 - **Version.** The Library's format: the newest step of [upgrade.md](upgrade.md) that it has had. Only Setup and an upgrade write it.
 
-A new Library starts with the Limits above, "Reads per run" at 3 and "Browser" empty, Version at the newest heading in [upgrade.md](upgrade.md#steps), and every other new setting empty. An older Library may lack a section or a row, or hold one that a later version replaced: [upgrade.md](upgrade.md) says how to read it, and how a Worker run brings it up to date.
+A new Library starts with the Limits above, Version at the newest heading in [upgrade.md](upgrade.md#steps), and every other new setting empty. An older Library may lack a section or a row, or hold one that a later version replaced: [upgrade.md](upgrade.md) says how to read it, and how a Worker run brings it up to date.
 
 ## Operations
 
@@ -186,11 +171,11 @@ Set a value in a section, or add or update a row in a table section, such as a P
 
 ### Find an Entry by its link
 
-Find the Entry whose Link equals the canonical link exactly. A link that only a redirect can resolve, such as a TikTok link from an export, may sit in the Library under its full form: when you know the post's id, also look for a Link that contains it, unless the job asks for an exact match only.
+Find the Entry whose Link equals the canonical link exactly. A link that only a redirect can resolve, such as a TikTok short link, may sit in the Library under its full form: when you know the post's id, also look for a Link that contains it, unless the job asks for an exact match only.
 
 ### Query the Entries
 
-Find the Entries with a Status, or with a date in a range, or read one field of many Entries, such as every Link for a Graveyard import. Ask each question once per job and work from the answer. Never query once per post in a loop.
+Find the Entries with a Status, or with a date in a range, or read one field of many Entries. Ask each question once per job and work from the answer. Never query once per post in a loop.
 
 ### Search the Entries
 

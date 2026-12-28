@@ -1,12 +1,12 @@
 {
   "name": "graveyard-killer",
   "description": "Send a post from Instagram, TikTok or YouTube to your agent. It files what the post says in your own Library, in Notion, Google Drive or Obsidian. No server, no API keys.",
-  "version": "0.12.2",
+  "version": "0.13.0",
   "author": {
     "name": "Graveyard Killer contributors"
   },
-  "homepage": "https://github.com/andreadorizza/graveyard-killer",
-  "repository": "https://github.com/andreadorizza/graveyard-killer",
+  "homepage": "https://github.com/vitobattista/graveyard-killer",
+  "repository": "https://github.com/vitobattista/graveyard-killer",
   "license": "MIT",
   "skills": "./skills/"
 }

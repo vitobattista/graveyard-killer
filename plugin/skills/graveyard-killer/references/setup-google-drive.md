@@ -17,12 +17,12 @@ The Google Drive steps of [setup.md](setup.md). Read [library-google-drive.md](l
    - Rename the first tab to "Entries" in the Settings language, freeze its row 1, and set the whole tab to clip text (`wrapStrategy` `CLIP`), so each Entry stays one line high.
    - Add a tab titled `Settings`.
    - In row 1 of the Entries tab, in bold, write the Library's field names: every field in library.md's order except Caption, then each Category's own fields, then Caption, Captures, Transcript and On-screen text. A new Sheet has 26 columns: add more first with `appendDimension` if the header needs them.
-   - Format the Captured, Saved and Processed columns, from row 2 down, as dates shown `yyyy-mm-dd`: `repeatCell` with `numberFormat` `{"type": "DATE", "pattern": "yyyy-mm-dd"}`.
+   - Format the Captured and Processed columns, from row 2 down, as dates shown `yyyy-mm-dd`: `repeatCell` with `numberFormat` `{"type": "DATE", "pattern": "yyyy-mm-dd"}`.
    - Add the dropdowns, from row 2 down: `setDataValidation` with a `ONE_OF_LIST` rule, `strict` and `showCustomUi` both true. Platform holds `Instagram`, `TikTok`, `YouTube` and `Other`; Status the six Status labels; Category the Category names.
 
 5. **Write the Settings** in the `Settings` tab with `updateCells`, laid out as library-google-drive.md's [Layout](library-google-drive.md#layout) says: every section of library.md in order, then Folders with the three folders' names and links. Done when you can read the Settings back with `get_values`.
    - The Fields table also names Captures, Transcript and On-screen text.
-   - The Limits start at 20 per day and 100 per week, the Instagram login with "Browser" empty and "Reads per run" at 3, and the Version is the newest heading in [upgrade.md](upgrade.md#steps).
+   - The Limits start at 20 per day and 100 per week, and the Version is the newest heading in [upgrade.md](upgrade.md#steps).
    - The Schedule and "Ping by" stay empty until Setup's steps 3 and 9, and the Preferences table holds only its header row.
 
 The Library link, for the pointer, is the Sheet's link without a query string or a `#` part: `https://docs.google.com/spreadsheets/d/<id>/edit`.

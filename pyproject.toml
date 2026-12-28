@@ -14,9 +14,9 @@ addopts = "-m 'not live'"
 
 [tool.mypy]
 strict = true
-files = ["plugin/skills/graveyard-killer/scripts", "tests", "evals"]
+files = ["plugin/skills/graveyard-killer/scripts", "tests", "simulazione"]
 
 [[tool.mypy.overrides]]
-# Windows-only test dependency with no type hints: absent on macOS and Linux, untyped on Windows.
-module = ["distlib.*"]
+# No type hints, and often absent: distlib is a Windows-only test dependency, cairosvg only draws the simulated posts.
+module = ["distlib.*", "cairosvg"]
 ignore_missing_imports = true

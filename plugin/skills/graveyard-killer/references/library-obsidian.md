@@ -99,7 +99,7 @@ Read the Settings note, change its body, and write the whole body back at once w
 
 ### Query the Entries
 
-`vault.py list "<Library>/<Entries>"`, with one `--field` for each field the question needs, such as Status, Captured and Note, and a `--where` for the question, such as `--where "<Status>=<Inbox label>"` or `--where "<Processed>>=2026-11-10"`. For every Link of the Library, as for a Graveyard import, ask for `--field "<Link>"` alone, with `--out` when the Library is large. Ask once per job and work from the answer. A note gives no time of creation: order Entries with the same date by name.
+`vault.py list "<Library>/<Entries>"`, with one `--field` for each field the question needs, such as Status, Captured and Note, and a `--where` for the question, such as `--where "<Status>=<Inbox label>"` or `--where "<Processed>>=2026-11-10"`. For every Link of the Library, ask for `--field "<Link>"` alone, with `--out` when the Library is large. Ask once per job and work from the answer. A note gives no time of creation: order Entries with the same date by name.
 
 ### Search the Entries
 
@@ -107,11 +107,11 @@ Read the Settings note, change its body, and write the whole body back at once w
 
 ### Create an Entry
 
-`vault.py create "<Library>/<Entries>" "<note name>"`, with every field in `set` under the Library's names, and the long text as [Update an Entry](#update-an-entry) lays it out: a multi-line caption in `sections`, under the Library's name for Caption. For many Entries at once, such as a Graveyard import, use `vault.py create-many "<Library>/<Entries>"` with an input file holding `{"notes": [{"name": "...", "set": {...}}, ...]}`, up to 100 notes a call.
+`vault.py create "<Library>/<Entries>" "<note name>"`, with every field in `set` under the Library's names, and the long text as [Update an Entry](#update-an-entry) lays it out: a multi-line caption in `sections`, under the Library's name for Caption. For many Entries at once, use `vault.py create-many "<Library>/<Entries>"` with an input file holding `{"notes": [{"name": "...", "set": {...}}, ...]}`, up to 100 notes a call.
 
 ### Update an Entry
 
-`vault.py update "<the note's path>"`. For many Entries at once, such as an Amnesty, use `vault.py update-many` with an input file holding `{"notes": [{"path": "...", "set": {...}}, ...]}`. The long text:
+`vault.py update "<the note's path>"`. For many Entries at once, use `vault.py update-many` with an input file holding `{"notes": [{"path": "...", "set": {...}}, ...]}`. The long text:
 
 - a "Captured again" line goes at the end, as a `markdown` part in `append`;
 - the full caption, when it has more than one line, goes in `sections`, under the Library's name for Caption;

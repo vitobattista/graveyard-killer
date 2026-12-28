@@ -2,7 +2,7 @@
 
 The Worker is a scheduled task in the Claude Desktop Code tab. It runs every day at the time in the Settings, while the app is open and the computer is awake. If the computer is asleep or the app is closed at that time, the task runs at the next launch. Each run starts fresh, so its prompt carries everything it needs.
 
-You have chosen this job, found the Library and read its Settings (see SKILL.md). In OpenCode, follow [opencode.md](opencode.md#schedule-the-worker) instead, and in Codex, [codex.md](codex.md#schedule-the-worker). Elsewhere you need your scheduling tool, the one that creates scheduled tasks in the Code tab. Without it, tell the user that the Worker is scheduled from the Claude Desktop Code tab, from Codex in the ChatGPT desktop app, or by OpenCode, and stop.
+You have chosen this job, found the Library and read its Settings (see SKILL.md). You need your scheduling tool, the one that creates scheduled tasks in the Code tab. Without it, tell the user that the Worker is scheduled from the Claude Desktop Code tab, and stop.
 
 ## Steps
 
@@ -16,7 +16,7 @@ You have chosen this job, found the Library and read its Settings (see SKILL.md)
    Use these values:
    - **taskId:** `graveyard-killer-worker`
    - **title:** "Graveyard Killer: tidy-up", in the Settings language ("Graveyard Killer: riordino")
-   - **description:** "Reads the new posts, brings back a few old saves and pings you when something needs you", in the Settings language
+   - **description:** "Reads the new posts and pings you when something needs you", in the Settings language
    - **notifications:** off, since the Ping alerts the user
    - **schedule:** a cron expression in local time, such as `0 13 * * *` for every day at 13:00
    - **prompt:** exactly this, with the Library link filled in:

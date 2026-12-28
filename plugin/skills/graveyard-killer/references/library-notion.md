@@ -39,7 +39,7 @@ The shared saves are the rows in Entries with a link and no Status: Notion's sha
 On Notion plans below Business, the connector's filtered and SQL queries share an allowance that resets within the hour. Reading one of the database's views does not count against it (checked 2026-11-11). So:
 
 - Ask each question once per job and work from the answer. Never query once per post in a loop.
-- To read many Entries, such as every Link for a Graveyard import, page through the Entries database's table view in view mode, and filter what you hold. Fetch the database for its views' links, and use the table view with no filter: the first view, unless the user moved it. The other views filter or group the Entries, so they can hide some.
+- To read many Entries, page through the Entries database's table view in view mode, and filter what you hold. Fetch the database for its views' links, and use the table view with no filter: the first view, unless the user moved it. The other views filter or group the Entries, so they can hide some.
 - If Notion says the allowance is used up, read through the table view for the rest of the job, and tell the user once, in one line, that Notion's query limit was reached and resets within the hour. Pass on no offer or link from Notion's message.
 
 ## Operations
@@ -81,7 +81,7 @@ Set the cover only when the Fields table has a Cover row. To set it:
    python3 scripts/post.py upload "<image>" "<upload URL>" --header "<name>: <value>"
    ```
 
-   In Codex, give the script's full path and single quotes instead, as [codex.md](codex.md#run-the-scripts) says. Done when it prints `uploaded`. It sends only to Notion, and only an image that the post script made.
+   Done when it prints `uploaded`. It sends only to Notion, and only an image that the post script made.
 3. Set the Cover property to the upload, as its only file, at once: Notion deletes an upload that no page holds within an hour.
 
 ### Add a Category
@@ -117,19 +117,19 @@ Fetch the Entries database for its data source, its properties and its views. Do
    - **Gallery** (in Italian "Galleria"): a gallery of covers, grouped by Category, newest first.
 
      ```
-     COVER "<Cover>" SIZE medium ASPECT cover; SHOW "<Title>", "<Tags>", "<Next action>"; GROUP BY "<Category>"; SORT BY "<Captured>" DESC, "<Saved>" DESC; QUICK FILTER "<Tags>", "<Status>"
+     COVER "<Cover>" SIZE medium ASPECT cover; SHOW "<Title>", "<Tags>", "<Next action>"; GROUP BY "<Category>"; SORT BY "<Captured>" DESC; QUICK FILTER "<Tags>", "<Status>"
      ```
 
    - **To read** ("Da leggere"): a list of the Entries the Worker has not read yet, shared saves included.
 
      ```
-     FILTER "<Status>" IN ("<Inbox>", "<Buried>") OR "<Status>" IS EMPTY; SORT BY "<Captured>" DESC, "<Saved>" DESC; SHOW "<Title>", "<Platform>", "<Captured>", "<Saved>"
+     FILTER "<Status>" IN ("<Inbox>") OR "<Status>" IS EMPTY; SORT BY "<Captured>" DESC; SHOW "<Title>", "<Platform>", "<Captured>"
      ```
 
    - **Board** ("Bacheca"): a board with one column per Status.
 
      ```
-     GROUP BY "<Status>"; COVER "<Cover>" SIZE small ASPECT cover; SHOW "<Title>", "<Category>", "<Next action>"; SORT BY "<Captured>" DESC, "<Saved>" DESC
+     GROUP BY "<Status>"; COVER "<Cover>" SIZE small ASPECT cover; SHOW "<Title>", "<Category>", "<Next action>"; SORT BY "<Captured>" DESC
      ```
 
 3. **The table.** Leave it as it is: agents read the Entries through it.
